@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciamento Equipe de Mídia</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 20px; }
+    h1 { color: #333; }
+    .card { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    input, select, button { margin: 5px 0; padding: 10px; width: 100%; border: 1px solid #ccc; border-radius: 5px; }
+    button { background: #4CAF50; color: white; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    th { background: #4CAF50; color: white; }
+  </style>
+</head>
+<body>
+  <h1>📋 Gerenciamento - Equipe de Mídia</h1>
+
+  <div class="card">
+    <h2>Cadastrar Membro</h2>
+    <input type="text" id="nome" placeholder="Nome do membro">
+    <input type="text" id="funcao" placeholder="Função (ex: câmera, som...)">
+    <input type="text" id="contato" placeholder="Contato (ex: WhatsApp)">
+    <button onclick="adicionarMembro()">Adicionar</button>
+  </div>
+
+  <div class="card">
+    <h2>Equipe Cadastrada</h2>
+    <table id="tabelaMembros">
+      <tr><th>Nome</th><th>Função</th><th>Contato</th></tr>
+    </table>
+  </div>
+
+  <script>
+    let membros = JSON.parse(localStorage.getItem("membros")) || [];
+
+    function renderizarTabela() {
+      const tabela = document.getElementById("tabelaMembros");
+      tabela.innerHTML = "<tr><th>Nome</th><th>Função</th><th>Contato</th></tr>";
+      membros.forEach(m => {
+        tabela.innerHTML += `<tr><td>${m.nome}</td><td>${m.funcao}</td><td>${m.contato}</td></tr>`;
+      });
+    }
+
+    function adicionarMembro() {
+      const nome = document.getElementById("nome").value;
+      const funcao = document.getElementById("funcao").value;
+      const contato = document.getElementById("contato").value;
+      if (nome && funcao && contato) {
+        membros.push({ nome, funcao, contato });
+        localStorage.setItem("membros", JSON.stringify(membros));
+        renderizarTabela();
+        document.getElementById("nome").value = "";
+        document.getElementById("funcao").value = "";
+        document.getElementById("contato").value = "";
+      } else {
+        alert("Preencha todos os campos!");
+      }
+    }
+
+    renderizarTabela();
+  </script>
+</body>
+</html>
